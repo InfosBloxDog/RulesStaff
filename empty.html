@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roles y Promotes — Blox Dog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#000; --surface:#0c0c0c; --line:#262626; --line-2:#363636;
+  --text:#ededed; --muted:#9a9a9a; --faint:#5c5c5c; --white:#fff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+header{padding:88px 0 48px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-weight:700;letter-spacing:-.045em;line-height:.95;font-size:clamp(44px,10vw,96px);color:var(--white)}
+h1 span{color:var(--faint)}
+.lead{margin:24px 0 0;max-width:50ch;color:var(--muted);font-size:19px}
+.notice{margin:36px 0 0;padding:20px 24px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--white);border-radius:4px}
+.notice p{margin:0}
+.notice strong,b{color:var(--white);font-weight:600}
+b{color:var(--text)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:6px 14px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;border:1px solid transparent;transition:color .15s,border-color .15s}
+nav a:hover,nav a:focus-visible{color:var(--white);border-color:var(--line-2);outline:none}
+section{padding:48px 0 2px}
+section>h2{margin:0 0 4px;font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--white)}
+.sub{margin:0 0 8px;color:var(--faint);font-size:15px}
+.item{padding:16px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item h3{margin:0 0 2px;font-size:19px;font-weight:600;color:var(--white)}
+.item h3 small{font-size:13px;font-weight:500;color:var(--faint);margin-left:8px}
+.desc{margin:0 0 8px;color:var(--faint);font-size:15px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.steps li{display:flex;align-items:baseline;gap:10px;color:var(--muted)}
+.steps .e{flex:none;width:1.4em;text-align:center}
+.note{margin:8px 0 0;color:var(--muted);max-width:66ch}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:2px 14px;margin:0;color:var(--muted)}
+.kv dt{color:var(--faint);font-size:15px}
+.kv dd{margin:0}
+
+/* cadena de mando */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 0}
+.chip{padding:3px 12px;border:1px solid var(--line-2);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);background:var(--surface)}
+.chain i{font-style:normal;color:var(--faint)}
+.chain.full .chip{border-color:var(--faint)}
+.chip.top{background:var(--white);color:#000;border-color:var(--white)}
+.team{margin:0 0 4px;font-size:15px;color:var(--muted)}
+
+/* tabla */
+.scroll{overflow-x:auto;margin-top:8px;border:1px solid var(--line);border-radius:4px}
+table{width:100%;min-width:640px;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--white);font-weight:600;background:var(--surface)}
+td{color:var(--muted)}
+td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+
+.callout{margin:12px 0 0;padding:16px 20px;background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--muted)}
+.callout h4{margin:0 0 4px;font-size:16px;font-weight:600;color:var(--white)}
+.callout p{margin:0 0 6px}.callout p:last-child{margin:0}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.col{padding:16px 20px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.col h3{margin:0 0 8px;font-size:18px;color:var(--white)}
+.col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;color:var(--muted)}
+.seq{counter-reset:s;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+.seq li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:baseline}
+.seq li::before{content:counter(s);color:var(--line-2);font-weight:700;font-size:26px;line-height:1;letter-spacing:-.04em}
+
+footer{margin-top:48px;padding:28px 0 56px;border-top:1px solid var(--line);color:var(--faint);font-size:14px}
+footer p{margin:0 0 4px}
+@media (max-width:620px){
+  header{padding:64px 0 36px}
+  section{padding-top:40px}
+  .kv{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.by{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;padding:6px 14px;background:rgba(12,12,12,.92);border:1px solid var(--line-2);border-radius:999px;color:var(--muted);font-size:13px;font-weight:500;backdrop-filter:blur(8px);pointer-events:none}
+.callout.big{font-size:22px;text-align:center;padding:22px;color:var(--muted)}
+.item h3 span:not(.chip){color:var(--faint);margin:0 8px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>🏷️ Roles y<br><span>Promotes</span></h1>
+    <p class="lead">Blox Dog · Cómo se ganan los puntos, cuánto hay que cumplir cada semana y qué se necesita para ascender.</p>
+    <div class="notice">
+      <p><strong>📌 Importante:</strong> para ascender no basta con los puntos. Debes cumplir <strong>los puntos y los días mínimos</strong> en tu rol actual.</p>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Secciones">
+  <div class="wrap">
+    <a href="#roles">🏷️ Roles</a>
+    <a href="#puntos">🔄 Puntos</a>
+    <a href="#meta">📅 Meta semanal</a>
+    <a href="#ascensos">⬆️ Ascensos</a>
+    <a href="#importante">⚠️ Importante</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="roles">
+    <h2>🏷️ Roles del staff</h2>
+    <p class="sub">De menor a mayor.</p>
+    <div class="chain"><span class="chip">Helper</span><i>→</i><span class="chip">Trial Moderator</span><i>→</i><span class="chip">Moderator</span><i>→</i><span class="chip top">Sr. Mod</span></div>
+  </section>
+
+  <section id="puntos">
+    <h2>🔄 Sistema de puntos</h2>
+    <p class="sub">Las advertencias que realizas se convierten en puntos.</p>
+    <div class="callout big"><b>5 advertencias</b> = <b>1 punto</b></div>
+    <div class="item">
+      <ul class="steps">
+        <li><span class="e">📌</span><span>Los puntos cuentan dentro de tu rol actual.</span></li>
+        <li><span class="e">🔁</span><span>Al ascender, tus puntos se <b>reinician</b>.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="meta">
+    <h2>📅 Meta semanal</h2>
+    <p class="sub">Mínimo obligatorio.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Rol</th><th>Puntos</th><th>Advertencias</th></tr></thead>
+      <tbody>
+        <tr><td>🔹 Helper</td><td>2 puntos</td><td>10 advertencias</td></tr>
+        <tr><td>🔹 Trial Moderator</td><td>3 puntos</td><td>15 advertencias</td></tr>
+        <tr><td>🔹 Moderator</td><td>4 puntos</td><td>20 advertencias</td></tr>
+        <tr><td>🔹 Sr. Mod</td><td>4 puntos</td><td>20 advertencias</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="ascensos">
+    <h2>⬆️ Requisitos para ascender</h2>
+    <p class="sub">Debes cumplir los puntos <b>Y</b> los días mínimos en tu rol actual.</p>
+    <div class="item">
+      <h3><span class="chip">Helper</span><span>➜</span><span class="chip">Trial Moderator</span></h3>
+      <dl class="kv"><dt>🎯 Puntos</dt><dd><b>10</b> (50 advertencias)</dd><dt>⏳ Tiempo mínimo</dt><dd><b>30 días</b></dd></dl>
+    </div>
+    <div class="item">
+      <h3><span class="chip">Trial Moderator</span><span>➜</span><span class="chip">Moderator</span></h3>
+      <dl class="kv"><dt>🎯 Puntos</dt><dd><b>35</b> (175 advertencias)</dd><dt>⏳ Tiempo mínimo</dt><dd><b>90 días</b></dd></dl>
+    </div>
+    <div class="item">
+      <h3><span class="chip">Moderator</span><span>➜</span><span class="chip top">Sr. Mod</span></h3>
+      <dl class="kv"><dt>🎯 Puntos</dt><dd><b>40</b> (200 advertencias)</dd><dt>⏳ Tiempo mínimo</dt><dd><b>60 días</b></dd></dl>
+    </div>
+  </section>
+
+  <section id="importante">
+    <h2>⚠️ Importante</h2>
+    <div class="item">
+      <ul class="steps">
+        <li><span class="e">❌</span><span>Cumplir solo la meta semanal <b>no es suficiente</b> para ascender.</span></li>
+        <li><span class="e">❌</span><span>Tener los puntos sin cumplir los días mínimos <b>tampoco cuenta</b>.</span></li>
+        <li><span class="e">📋</span><span>Los ascensos se evalúan según la <b>hoja de control del staff</b>.</span></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap"><p>Todos los derechos reservados btwyumii©</p></div>
+</footer>
+
+<div class="by">by @btwyumi</div>
+</body>
+</html>
